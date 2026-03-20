@@ -98,9 +98,9 @@ class GaussianModel:
         return torch.cat((features_dc, features_rest), dim=1)
 
     @property
-    def get_opacity(self):
+    def get_opacity(self): #不透明度
         return self.opacity_activation(self._opacity)
-
+    
     def get_covariance(self, scaling_modifier=1):
         return self.covariance_activation(
             self.get_scaling, scaling_modifier, self._rotation
@@ -109,8 +109,6 @@ class GaussianModel:
     def oneupSHdegree(self):
         if self.active_sh_degree < self.max_sh_degree:
             self.active_sh_degree += 1
-
-    
 
     def init_lr(self, spatial_lr_scale):
         self.spatial_lr_scale = spatial_lr_scale

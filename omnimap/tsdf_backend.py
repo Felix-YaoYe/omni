@@ -267,11 +267,11 @@ class TSDFBackEnd():
         # max_depth have been valued
         frustum_block_coords = self.world.compute_unique_block_coordinates(depth, self.intrinsic, extrinsic, 1000.0, 20.0)
         self.world.integrate(frustum_block_coords, depth, color, self.intrinsic, extrinsic, 1000.0, 20.0)
-        
-        
+      
         self.adjust_embed_capacity()
         # all block indices in view frustum
         cur_buf_indices, _ = self.world.hashmap().find(frustum_block_coords) # (M,)
+        # 当前视锥体体素坐标，find()视锥体内的Block坐标 (N, 3) 形状，每个Block是8×8×8体素，哈希表查找
         o3c.cuda.synchronize()
         # all voxel_coords and voxel_indices that belong to cur_buf_indices block
         voxel_coords, _ = self.world.voxel_coordinates_and_flattened_indices(cur_buf_indices)
@@ -282,7 +282,6 @@ class TSDFBackEnd():
         self.voxel_coords_ok = voxel_coords.view(-1, self.block_resolution, self.block_resolution, self.block_resolution, 3)  # (M,8,8,8,3)
         # voxel_indices = torch.utils.dlpack.from_dlpack(voxel_indices.to_dlpack())
         # voxel_indices = voxel_indices.transpose(0, 1) # (Mx8x8x8,4)
-        
         if self.height is None:
             self.height, self.width = depth_im.shape[:2]
         # (N, 3)       (N,)

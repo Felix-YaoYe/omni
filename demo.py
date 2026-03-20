@@ -118,7 +118,6 @@ def rgbd_stream(rgbddir, depthdir, posefile, calib, undistort=False, cropborder=
     return all_inputs
 
 
-
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", type=str, default="replica", help="dataset name")
